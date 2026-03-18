@@ -17,6 +17,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class LoginUser extends BaseEntity {
 
+    @Id
+    @SequenceGenerator(name = "cat_id",sequenceName = "cat_id",initialValue = 1,allocationSize = 100)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "cat_id")
+    private Long id;
     @Column(nullable = false, unique = true)
     @NotBlank(message = "Username is required")
     @Size(min = 3, max = 50, message = "Username must be between 3 and 50 characters")

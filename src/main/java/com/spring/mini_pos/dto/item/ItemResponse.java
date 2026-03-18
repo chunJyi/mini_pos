@@ -17,7 +17,6 @@ public class ItemResponse {
     private String barCode;
     private String description;
     private String category;
-    private boolean active;
     private String createdBy;
     private String updatedBy;
     private LocalDateTime createdAt;

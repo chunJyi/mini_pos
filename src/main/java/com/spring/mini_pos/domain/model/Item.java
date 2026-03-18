@@ -3,18 +3,20 @@ package com.spring.mini_pos.domain.model;
 
 import com.spring.mini_pos.domain.model.baseEntity.BaseEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @EqualsAndHashCode(callSuper = true)
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
 @Data
+@Builder
 public class Item extends BaseEntity {
 
+    @Id
+    @SequenceGenerator(name = "item_seq_gen", sequenceName = "item_seq", initialValue = 1, allocationSize = 100)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "item_seq_gen")
+    private Long id;
     @Column(nullable = false)
     private String name;
     @Column(nullable = false, unique = true)

@@ -10,8 +10,8 @@ import com.spring.mini_pos.repository.CategoryRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -22,12 +22,9 @@ public class CategoryServiceImp implements CategoryService {
     @Override
     public List<CategoryResponse> findAll() {
         List<Category> categories = categoryRepository.findAll();
-        List<CategoryResponse> categoryResponses = new ArrayList<>();
-        for (Category category : categories) {
-            CategoryResponse response = CategoryMapper.toResponse(category);
-            categoryResponses.add(response);
-        }
-        return categoryResponses;
+        return categories.stream()
+                .map(CategoryMapper::toResponse)
+                .collect(Collectors.toList());
     }
 
     @Override

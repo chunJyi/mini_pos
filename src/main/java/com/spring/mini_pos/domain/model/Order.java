@@ -17,6 +17,10 @@ import java.util.List;
 @Table(name = "orders")
 public class Order extends BaseEntity {
 
+    @Id
+    @SequenceGenerator(name = "cat_id",sequenceName = "cat_id",initialValue = 1,allocationSize = 100)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "cat_id")
+    private Long id;
     private long orderId;
     private double totalAmount;
     private String paymentMethod;

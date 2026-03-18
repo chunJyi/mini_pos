@@ -2,18 +2,17 @@ package com.spring.mini_pos.domain.model.baseEntity;
 
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @MappedSuperclass
+@Data
 public class BaseEntity implements Serializable {
 
-    @Id
-    @GeneratedValue
-    private UUID id;
-    @Column(nullable = false, updatable = false)
+    @Column(nullable = true, updatable = false)
     private String createdBy;
     private String updatedBy;
     @Column(nullable = false, updatable = false)

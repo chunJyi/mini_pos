@@ -1,5 +1,6 @@
 package com.spring.mini_pos.service;
 
+import com.spring.mini_pos.dto.item.ItemRequest;
 import com.spring.mini_pos.dto.item.ItemResponse;
 import com.spring.mini_pos.domain.model.Item;
 import com.spring.mini_pos.repository.ItemRepository;
@@ -24,5 +25,21 @@ public class ItemServiceImp implements ItemService {
     @Override
     public ItemResponse findById(Long id) {
         return null;
+    }
+
+    @Override
+    public ItemResponse saveItem(ItemRequest itemRequest) {
+
+        return null;
+    }
+
+    @Override
+    public ItemResponse updateItem(Long id, ItemRequest itemRequest) {
+        return null;
+    }
+
+    @Override
+    public void deleteItem(Long id) {
+
     }
 }
